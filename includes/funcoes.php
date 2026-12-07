@@ -123,6 +123,26 @@ function attr_erro($erros, $campo) {
   return ' aria-invalid="true" aria-describedby="erro-' . $campo . '"';
 }
 
+// Usada no topo de todas as páginas do admin: quem não fez login é enviado para o formulário de login
+function exigir_admin() {
+  if (!isset($_SESSION['admin_id'])) {
+    header('Location: login.php');
+    exit;
+  }
+}
+
+// Estado seguinte de uma encomenda (null quando já não há próximo passo).
+// No pagamento na loja não há o passo "paga": a encomenda passa logo para preparação.
+function proximo_estado($encomenda) {
+  $seguinte = [
+    'pendente' => $encomenda['pagamento'] === 'multibanco' ? 'paga' : 'em_preparacao',
+    'paga' => 'em_preparacao',
+    'em_preparacao' => 'pronta',
+    'pronta' => 'levantada'
+  ];
+  return $seguinte[$encomenda['estado']] ?? null;
+}
+
 // Lê uma encomenda e os seus produtos; devolve null se não existir
 function buscar_encomenda($bd, $id) {
   $consulta = $bd->prepare('SELECT * FROM encomendas WHERE id = ?');

@@ -22,3 +22,7 @@ INSERT INTO tamanhos (produto_id, nome, preco) VALUES
   (7, 'Unidade (60 g)', 1.2),
   (8, 'Unidade (80 g)', 1.5),
   (9, 'Unidade (90 g)', 1.8);
+
+-- Administrador de teste: utilizador "admin", password "doce2026" (aqui só fica o hash)
+INSERT INTO administradores (utilizador, password_hash) VALUES
+  ('admin', '$2y$10$XXsp59z4T8GFFqFos2LvzezjIUke5z5plQ6FAtQRaASZGNuBeVNM2');

@@ -22,11 +22,10 @@ document.querySelectorAll('form[data-confirmar]').forEach(function (formulario) 
   });
 });
 
-// ---------- Produtos: ao mudar a categoria, o filtro é aplicado logo ----------
-const campoCategoria = document.getElementById('campo-categoria');
-
-if (campoCategoria) {
-  campoCategoria.addEventListener('change', function () {
-    campoCategoria.form.submit();
+// ---------- Filtros: ao mudar a opção, o filtro é aplicado logo ----------
+// Usado na categoria dos produtos e no estado das encomendas do admin (atributo data-enviar-ao-mudar)
+document.querySelectorAll('select[data-enviar-ao-mudar]').forEach(function (lista) {
+  lista.addEventListener('change', function () {
+    lista.form.submit();
   });
-}
+});

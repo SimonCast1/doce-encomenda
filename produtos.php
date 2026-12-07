@@ -71,7 +71,7 @@ require 'includes/cabecalho.php';
     </div>
     <div class="w-full md:w-56 space-y-1">
       <label for="campo-categoria" class="rotulo">Categoria</label>
-      <select id="campo-categoria" name="categoria" class="campo">
+      <select id="campo-categoria" name="categoria" class="campo" data-enviar-ao-mudar>
         <option value="Todas">Todas</option>
         <?php foreach ($categorias as $categoria): ?>
           <option value="<?= e($categoria) ?>"<?= $categoria === $categoria_escolhida ? ' selected' : '' ?>><?= e($categoria) ?></option>

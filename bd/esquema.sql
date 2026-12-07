@@ -36,11 +36,19 @@ CREATE TABLE encomendas (
 
 -- Cada produto de uma encomenda. A descrição e o preço são copiados no momento da compra:
 -- se o preço mudar depois, as encomendas antigas continuam com o valor que o cliente pagou
+-- Se o admin apagar um tamanho, a ligação fica vazia (ON DELETE SET NULL), mas a encomenda não perde nada
 CREATE TABLE encomenda_itens (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   encomenda_id INTEGER NOT NULL REFERENCES encomendas(id),
-  tamanho_id INTEGER REFERENCES tamanhos(id),  -- fica vazio (NULL) no bolo personalizado
+  tamanho_id INTEGER REFERENCES tamanhos(id) ON DELETE SET NULL,  -- também fica vazio no bolo personalizado
   descricao TEXT NOT NULL,
   preco REAL NOT NULL,
   quantidade INTEGER NOT NULL
+);
+
+-- Contas da área de administração. A password nunca é guardada: só o hash criado por password_hash()
+CREATE TABLE administradores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  utilizador TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL
 );

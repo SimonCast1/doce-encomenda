@@ -2,10 +2,39 @@
 require 'includes/bd.php';
 require 'includes/funcoes.php';
 
+// Confirma o carrinho na base de dados: desde que o produto foi adicionado, o admin pode tê-lo
+// escondido ou mudado o preço. Linhas sem produto à venda saem do carrinho; os preços são atualizados.
+$consulta = $bd->prepare('
+  SELECT t.preco FROM tamanhos t
+  JOIN produtos p ON p.id = t.produto_id
+  WHERE t.id = ? AND p.ativo = 1
+');
+$houve_remocao = false;
+foreach ($_SESSION['carrinho'] ?? [] as $chave => $linha) {
+  if ($linha['tamanho_id'] === null) {
+    continue;  // bolo personalizado: não vem do catálogo
+  }
+  $consulta->execute([$linha['tamanho_id']]);
+  $preco_atual = $consulta->fetchColumn();
+  if ($preco_atual === false) {
+    unset($_SESSION['carrinho'][$chave]);
+    guardar_mensagem($linha['descricao'] . ' deixou de estar disponível e saiu do carrinho.', 'erro');
+    $houve_remocao = true;
+  } else {
+    $_SESSION['carrinho'][$chave]['preco'] = $preco_atual;
+  }
+}
+
 // Sem produtos no carrinho não há nada para encomendar
 $carrinho = $_SESSION['carrinho'] ?? [];
 if (count($carrinho) === 0) {
   header('Location: carrinho.php');
+  exit;
+}
+
+// Se saiu alguma linha, não se grava nada: a página abre outra vez para o cliente rever o resumo
+if ($houve_remocao) {
+  header('Location: checkout.php');
   exit;
 }
 

@@ -13,6 +13,13 @@ O site é em PHP e precisa de um servidor com PHP 8 e a extensão `pdo_sqlite` (
 
 A base de dados (`bd/doce-encomenda.sqlite`) é criada sozinha na primeira visita, a partir de `bd/esquema.sql` e `bd/dados.sql`. Para voltar aos dados iniciais basta apagar esse ficheiro. É preciso ligação à internet para o Tailwind CSS (CDN) e o mapa.
 
+## Área de administração
+
+Em `admin/` (por exemplo `http://localhost:8000/admin/`). Utilizador de teste: **admin**, password **doce2026**.
+
+- Encomendas: lista com filtro por estado e mudança de estado (pendente → paga → em preparação → pronta → levantada, ou cancelada; no pagamento na loja não há o passo "paga").
+- Produtos: criar, editar (tamanhos, preços, imagem) e esconder/mostrar no site.
+
 ## Estrutura
 
 ```
@@ -24,10 +31,17 @@ checkout.php         dados do cliente, levantamento e pagamento (Multibanco ou n
 confirmacao.php      número da encomenda e referência Multibanco
 acompanhar.php       estado da encomenda (com número e telefone) e cancelamento pelo cliente
 contactos.php        morada, telefone, email, horário e mapa
+admin/login.php      entrada na administração (logout.php termina a sessão)
+admin/index.php      lista de encomendas com filtro por estado
+admin/encomenda.php  detalhe de uma encomenda e mudança de estado
+admin/produtos.php   lista de produtos (mostrar/esconder no site)
+admin/produto.php    criar ou editar um produto, com tamanhos e imagem
 includes/bd.php      ligação à base de dados SQLite (e criação na primeira visita)
 includes/funcoes.php funções usadas em várias páginas
-includes/cabecalho.php e rodape.php   partes comuns a todas as páginas
-includes/resumo-encomenda.php         resumo de uma encomenda (confirmação e acompanhamento)
+includes/cabecalho.php e rodape.php   partes comuns a todas as páginas do site
+includes/admin-cabecalho.php e admin-rodape.php   partes comuns da administração
+includes/estilos.php Tailwind e classes próprias (partilhado pelo site e pela administração)
+includes/resumo-encomenda.php         resumo de uma encomenda (confirmação, acompanhamento e admin)
 bd/esquema.sql       tabelas da base de dados
 bd/dados.sql         produtos iniciais
 css/estilo.css       estilos extra, além do Tailwind
