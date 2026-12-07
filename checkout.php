@@ -45,7 +45,8 @@ foreach (['data', 'hora', 'nome', 'telefone', 'email', 'observacoes', 'pagamento
 }
 
 $erros = [];
-$data_minima = new DateTime('+48 hours');
+$antecedencia = horas_antecedencia();  // 48 horas, ou 72 se houver um bolo personalizado no carrinho
+$data_minima = new DateTime('+' . $antecedencia . ' hours');
 $data_maxima = new DateTime('+3 months');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -54,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if (!$levantamento || $levantamento->format('Y-m-d H:i') !== $v['data'] . ' ' . $v['hora']) {
     $erros['data'] = 'Escolhe a data e a hora de levantamento.';
   } elseif ($levantamento < $data_minima) {
-    $erros['data'] = 'A encomenda tem de ser feita com pelo menos 48 horas de antecedência.';
+    $erros['data'] = 'A encomenda tem de ser feita com pelo menos ' . $antecedencia . ' horas de antecedência.';
   } elseif ($levantamento > $data_maxima) {
     $erros['data'] = 'Só aceitamos encomendas até 3 meses de antecedência.';
   } else {
@@ -141,7 +142,10 @@ require 'includes/cabecalho.php';
   <header class="mb-8">
     <h1 class="text-3xl md:text-4xl font-extrabold">Finalizar encomenda</h1>
     <p class="text-base md:text-lg text-castanho/80 mt-2">
-      Levantamento na pastelaria, com pelo menos 48 horas de antecedência.
+      Levantamento na pastelaria, com pelo menos <?= $antecedencia ?> horas de antecedência.
+      <?php if ($antecedencia === 72): ?>
+        O carrinho tem um bolo personalizado, que precisa de mais tempo.
+      <?php endif; ?>
     </p>
   </header>
 

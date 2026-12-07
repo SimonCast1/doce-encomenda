@@ -5,6 +5,7 @@ $itens_menu = [
   'inicio' => ['texto' => 'Início', 'url' => 'index.php'],
   'sobre' => ['texto' => 'Sobre nós', 'url' => 'sobre.php'],
   'produtos' => ['texto' => 'Produtos', 'url' => 'produtos.php'],
+  'bolo' => ['texto' => 'Bolo personalizado', 'url' => 'bolo-personalizado.php'],
   'contactos' => ['texto' => 'Contactos', 'url' => 'contactos.php']
 ];
 ?>

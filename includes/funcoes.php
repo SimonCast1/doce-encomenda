@@ -73,6 +73,17 @@ function total_carrinho() {
   return $total;
 }
 
+// Antecedência mínima da encomenda: 72 horas se o carrinho tiver um bolo personalizado
+// (as linhas do bolo não têm tamanho do catálogo), 48 horas nos outros casos
+function horas_antecedencia() {
+  foreach ($_SESSION['carrinho'] ?? [] as $linha) {
+    if ($linha['tamanho_id'] === null) {
+      return 72;
+    }
+  }
+  return 48;
+}
+
 // Horas de levantamento, de 30 em 30 minutos, até meia hora antes do fecho
 // (de segunda a sábado fecha às 19h, ao domingo às 13h)
 function horas_levantamento($domingo) {

@@ -27,8 +27,9 @@ require 'includes/cabecalho.php';
       <p class="text-base md:text-lg text-castanho/80">
         Criamos bolos artesanais e doces tradicionais portugueses para os teus momentos especiais, preparados diariamente na nossa pastelaria em Lisboa.
       </p>
-      <div class="pt-2">
+      <div class="pt-2 flex flex-col sm:flex-row gap-3">
         <a href="produtos.php" class="botao">Fazer encomenda</a>
+        <a href="bolo-personalizado.php" class="botao-secundario">Criar bolo personalizado</a>
       </div>
     </div>
   </div>
