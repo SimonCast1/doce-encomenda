@@ -107,9 +107,13 @@ require 'includes/cabecalho.php';
 
           <form action="carrinho.php" method="post" class="flex flex-wrap items-end gap-2">
             <input type="hidden" name="chave" value="<?= e($chave) ?>">
-            <div class="w-24 space-y-1">
+            <div class="space-y-1">
               <label for="quantidade-<?= e($chave) ?>" class="rotulo">Quantidade</label>
-              <input type="number" id="quantidade-<?= e($chave) ?>" name="quantidade" value="<?= $linha['quantidade'] ?>" min="0" max="20" required class="campo">
+              <div class="seletor-quantidade">
+                <button type="button" class="botao-quantidade" data-passo="-1" aria-label="Diminuir quantidade">−</button>
+                <input type="number" id="quantidade-<?= e($chave) ?>" name="quantidade" value="<?= $linha['quantidade'] ?>" min="0" max="20" required class="campo">
+                <button type="button" class="botao-quantidade" data-passo="1" aria-label="Aumentar quantidade">+</button>
+              </div>
             </div>
             <!-- Dois botões no mesmo formulário: o "name/value" do botão carregado diz ao PHP qual é a ação -->
             <button type="submit" name="acao" value="atualizar" class="botao-secundario">Atualizar</button>

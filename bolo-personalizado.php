@@ -115,7 +115,7 @@ require 'includes/cabecalho.php';
 
   <!-- O preço de cada opção vai no atributo data-preco, para o JavaScript somar enquanto se escolhe.
        O preço que conta é sempre o calculado no PHP quando o formulário é enviado. -->
-  <form action="bolo-personalizado.php" method="post" id="formulario-bolo" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+  <form action="bolo-personalizado.php" method="post" id="formulario-bolo" novalidate data-validar class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
     <div class="caixa space-y-8 lg:col-span-2">
       <fieldset class="space-y-3">
         <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full mb-4">Tamanho</legend>
@@ -168,9 +168,13 @@ require 'includes/cabecalho.php';
 
         <div class="space-y-1 pt-2">
           <label for="campo-mensagem" class="rotulo">Mensagem no bolo <span class="text-sm font-normal text-castanho/70">(opcional)</span></label>
-          <input type="text" id="campo-mensagem" name="mensagem" value="<?= e($mensagem) ?>" maxlength="40" placeholder="Ex.: Parabéns, Ana!" class="campo"<?= attr_erro($erros, 'mensagem') ?>>
+          <!-- Com o topo de bolo escolhido, o js/main.js torna este campo obrigatório -->
+          <input type="text" id="campo-mensagem" name="mensagem" value="<?= e($mensagem) ?>" maxlength="40"<?= in_array('topo', $decoracoes, true) ? ' required' : '' ?> data-contador data-erro="Escreve o nome que vai no topo do bolo." class="campo"<?= attr_erro($erros, 'mensagem', true) ?>>
           <?= erro_campo($erros, 'mensagem') ?>
-          <p class="text-sm text-castanho/80">Até 40 caracteres. Se escolheres o topo de bolo com nome, é este o texto que usamos.</p>
+          <p id="ajuda-mensagem" class="ajuda-campo">
+            Por exemplo "Parabéns, Ana!". Se escolheres o topo de bolo com nome, é este o texto que usamos.
+            <span id="contador-mensagem"><?= mb_strlen($mensagem) ?></span>/40 caracteres.
+          </p>
         </div>
       </fieldset>
     </div>

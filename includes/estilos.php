@@ -47,18 +47,37 @@
     @apply w-full min-h-11 px-4 bg-creme text-castanho border border-castanho/20 rounded-xl;
   }
 
-  /* Campo com erro: borda mais grossa e vermelha (a mensagem em texto aparece por baixo) */
+  /* Campo com erro: borda vermelha mais grossa (a mensagem em texto aparece por baixo).
+     O "ring" é desenhado por fora da borda, por isso o campo não muda de tamanho. */
   .campo[aria-invalid="true"] {
-    @apply border-2 border-erro;
+    @apply border-erro ring-1 ring-erro;
   }
 
   .erro-campo {
     @apply text-sm font-semibold text-erro;
   }
 
+  /* Texto de ajuda por baixo de um campo (exemplos, limites, contador de caracteres) */
+  .ajuda-campo {
+    @apply text-sm text-castanho/80;
+  }
+
+  /* Quantidade com botões - e + de cada lado; o campo do meio fica estreito e centrado */
+  .seletor-quantidade {
+    @apply flex items-center gap-1;
+  }
+
+  .seletor-quantidade .campo {
+    @apply w-16 px-1 text-center;
+  }
+
+  .botao-quantidade {
+    @apply shrink-0 w-11 h-11 rounded-xl border border-castanho/30 bg-creme text-xl font-bold text-castanho hover:bg-castanho hover:text-creme;
+  }
+
   /* Opção de escolha (radio) em caixa: toda a caixa é clicável e fica marcada quando escolhida */
   .opcao {
-    @apply flex gap-3 items-start p-4 rounded-xl border border-castanho/20 bg-creme cursor-pointer has-checked:border-2 has-checked:border-framboesa;
+    @apply flex gap-3 items-start p-4 rounded-xl border border-castanho/20 bg-creme cursor-pointer has-checked:border-framboesa has-checked:ring-1 has-checked:ring-framboesa;
   }
 
   .link {

@@ -12,17 +12,26 @@ $numero = trim($_POST['numero'] ?? '');
 $telefone = trim($_POST['telefone'] ?? '');
 
 if ($acao === 'procurar') {
-  $consulta = $bd->prepare('SELECT id FROM encomendas WHERE id = ? AND telefone = ?');
-  $consulta->execute([(int)$numero, normalizar_telefone($telefone)]);
-  $encontrada = $consulta->fetch();
-
-  if ($encontrada) {
-    $_SESSION['encomenda_consultada'] = $encontrada['id'];
-    header('Location: acompanhar.php');
-    exit;
+  if ($numero === '') {
+    $erros['numero'] = 'Escreve o número da encomenda.';
   }
-  // A mesma mensagem para número errado e telefone errado: não se revela se a encomenda existe
-  $erros['numero'] = 'Não encontrámos nenhuma encomenda com esse número e telefone.';
+  if ($telefone === '') {
+    $erros['telefone'] = 'Escreve o telefone que deste na encomenda.';
+  }
+
+  if (count($erros) === 0) {
+    $consulta = $bd->prepare('SELECT id FROM encomendas WHERE id = ? AND telefone = ?');
+    $consulta->execute([(int)$numero, normalizar_telefone($telefone)]);
+    $encontrada = $consulta->fetch();
+
+    if ($encontrada) {
+      $_SESSION['encomenda_consultada'] = $encontrada['id'];
+      header('Location: acompanhar.php');
+      exit;
+    }
+    // A mesma mensagem para número errado e telefone errado: não se revela se a encomenda existe
+    $erros['procura'] = 'Não encontrámos nenhuma encomenda com esse número e telefone.';
+  }
   unset($_SESSION['encomenda_consultada']);
 }
 
@@ -58,19 +67,25 @@ require 'includes/cabecalho.php';
 <div class="contentor py-8 max-w-3xl">
   <h1 class="text-3xl md:text-4xl font-extrabold mb-8">Acompanhar encomenda</h1>
 
-  <form action="acompanhar.php" method="post" novalidate class="caixa space-y-4 mb-8">
+  <form action="acompanhar.php" method="post" novalidate data-validar class="caixa space-y-4 mb-8">
     <input type="hidden" name="acao" value="procurar">
+    <?php if (isset($erros['procura'])): ?>
+      <p class="aviso-erro" role="alert"><?= e($erros['procura']) ?></p>
+    <?php endif; ?>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="space-y-1">
         <label for="campo-numero" class="rotulo">Número da encomenda</label>
-        <input type="number" id="campo-numero" name="numero" value="<?= e($numero) ?>" min="1" required class="campo"<?= attr_erro($erros, 'numero') ?>>
+        <input type="number" id="campo-numero" name="numero" value="<?= e($numero) ?>" min="1" required data-erro="Escreve o número da encomenda." class="campo"<?= attr_erro($erros, 'numero', true) ?>>
+        <?= erro_campo($erros, 'numero') ?>
+        <p id="ajuda-numero" class="ajuda-campo">Aparece na página de confirmação da encomenda.</p>
       </div>
       <div class="space-y-1">
         <label for="campo-telefone" class="rotulo">Telefone</label>
-        <input type="tel" id="campo-telefone" name="telefone" value="<?= e($telefone) ?>" required autocomplete="tel" placeholder="912 345 678" class="campo"<?= attr_erro($erros, 'numero') ?>>
+        <input type="tel" id="campo-telefone" name="telefone" value="<?= e($telefone) ?>" required autocomplete="tel" data-erro="Escreve o telefone que deste na encomenda." class="campo"<?= attr_erro($erros, 'telefone', true) ?>>
+        <?= erro_campo($erros, 'telefone') ?>
+        <p id="ajuda-telefone" class="ajuda-campo">O mesmo que deste ao fazer a encomenda.</p>
       </div>
     </div>
-    <?= erro_campo($erros, 'numero') ?>
     <button type="submit" class="botao">Procurar</button>
   </form>
 

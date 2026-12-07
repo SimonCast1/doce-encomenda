@@ -105,9 +105,9 @@ require 'includes/cabecalho.php';
 
               <form action="carrinho.php" method="post" class="mt-4 space-y-3">
                 <input type="hidden" name="acao" value="adicionar">
-                <div class="flex gap-3 items-end">
+                <div class="flex flex-wrap gap-3 items-end">
                   <?php if (count($produto['tamanhos']) > 1): ?>
-                    <div class="grow space-y-1">
+                    <div class="grow min-w-32 space-y-1">
                       <label for="tamanho-<?= $produto['id'] ?>" class="rotulo">Tamanho</label>
                       <select id="tamanho-<?= $produto['id'] ?>" name="tamanho_id" class="campo">
                         <?php foreach ($produto['tamanhos'] as $tamanho): ?>
@@ -119,9 +119,13 @@ require 'includes/cabecalho.php';
                     <!-- Só há um tamanho: vai escondido, não é preciso escolher -->
                     <input type="hidden" name="tamanho_id" value="<?= $produto['tamanhos'][0]['id'] ?>">
                   <?php endif; ?>
-                  <div class="w-24 space-y-1">
+                  <div class="space-y-1">
                     <label for="quantidade-<?= $produto['id'] ?>" class="rotulo">Quantidade</label>
-                    <input type="number" id="quantidade-<?= $produto['id'] ?>" name="quantidade" value="1" min="1" max="20" required class="campo">
+                    <div class="seletor-quantidade">
+                      <button type="button" class="botao-quantidade" data-passo="-1" aria-label="Diminuir quantidade">−</button>
+                      <input type="number" id="quantidade-<?= $produto['id'] ?>" name="quantidade" value="1" min="1" max="20" required class="campo">
+                      <button type="button" class="botao-quantidade" data-passo="1" aria-label="Aumentar quantidade">+</button>
+                    </div>
                   </div>
                 </div>
                 <button type="submit" class="botao w-full">Adicionar ao carrinho <span class="sr-only"><?= e($produto['nome']) ?></span></button>

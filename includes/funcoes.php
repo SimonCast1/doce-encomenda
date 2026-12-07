@@ -118,20 +118,27 @@ function formatar_telefone($telefone) {
   return substr($telefone, 0, 3) . ' ' . substr($telefone, 3, 3) . ' ' . substr($telefone, 6);
 }
 
-// Mensagem de erro de um campo do formulário (vazio se o campo não tiver erro)
+// Parágrafo da mensagem de erro de um campo. Fica sempre na página, escondido quando não há erro,
+// para o JavaScript (js/main.js) também lá poder escrever ao validar o campo antes do envio.
 function erro_campo($erros, $campo) {
   if (!isset($erros[$campo])) {
-    return '';
+    return '<p id="erro-' . $campo . '" class="erro-campo" hidden></p>';
   }
   return '<p id="erro-' . $campo . '" class="erro-campo">' . e($erros[$campo]) . '</p>';
 }
 
-// Atributos que ligam o campo à mensagem de erro, para os leitores de ecrã a lerem
-function attr_erro($erros, $campo) {
-  if (!isset($erros[$campo])) {
-    return '';
+// Atributos que ligam o campo à mensagem de erro e, se houver, ao texto de ajuda (id "ajuda-campo"),
+// para os leitores de ecrã os lerem quando o campo recebe o foco
+function attr_erro($erros, $campo, $com_ajuda = false) {
+  $descricao = 'erro-' . $campo;
+  if ($com_ajuda) {
+    $descricao = 'ajuda-' . $campo . ' ' . $descricao;
   }
-  return ' aria-invalid="true" aria-describedby="erro-' . $campo . '"';
+  $atributos = ' aria-describedby="' . $descricao . '"';
+  if (isset($erros[$campo])) {
+    $atributos = ' aria-invalid="true"' . $atributos;
+  }
+  return $atributos;
 }
 
 // Usada no topo de todas as páginas do admin: quem não fez login é enviado para o formulário de login

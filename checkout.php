@@ -50,23 +50,30 @@ $data_minima = new DateTime('+' . $antecedencia . ' hours');
 $data_maxima = new DateTime('+3 months');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  // Data e hora de levantamento: o formato tem de ser válido (31/02 não passa) e respeitar a antecedência e o horário
-  $levantamento = DateTime::createFromFormat('Y-m-d H:i', $v['data'] . ' ' . $v['hora']);
-  if (!$levantamento || $levantamento->format('Y-m-d H:i') !== $v['data'] . ' ' . $v['hora']) {
-    $erros['data'] = 'Escolhe a data e a hora de levantamento.';
-  } elseif ($levantamento < $data_minima) {
-    $erros['data'] = 'A encomenda tem de ser feita com pelo menos ' . $antecedencia . ' horas de antecedência.';
-  } elseif ($levantamento > $data_maxima) {
-    $erros['data'] = 'Só aceitamos encomendas até 3 meses de antecedência.';
-  } else {
+  // Data e hora de levantamento: primeiro cada uma tem de ser válida (31/02 não passa);
+  // depois, juntas, têm de respeitar a antecedência e o horário de domingo
+  $data = DateTime::createFromFormat('Y-m-d', $v['data']);
+  if (!$data || $data->format('Y-m-d') !== $v['data']) {
+    $erros['data'] = 'Escolhe a data de levantamento.';
+  }
+  if (!in_array($v['hora'], horas_levantamento(false), true)) {
+    $erros['hora'] = 'Escolhe a hora de levantamento.';
+  }
+
+  if (!isset($erros['data']) && !isset($erros['hora'])) {
+    $levantamento = new DateTime($v['data'] . ' ' . $v['hora']);
     $domingo = $levantamento->format('w') === '0';
-    if (!in_array($v['hora'], horas_levantamento($domingo), true)) {
-      $erros['hora'] = $domingo ? 'Ao domingo fechamos às 13h: escolhe uma hora até às 12:30.' : 'Escolhe uma hora da lista.';
+    if ($levantamento < $data_minima) {
+      $erros['data'] = 'A encomenda tem de ser feita com pelo menos ' . $antecedencia . ' horas de antecedência.';
+    } elseif ($levantamento > $data_maxima) {
+      $erros['data'] = 'Só aceitamos encomendas até 3 meses de antecedência.';
+    } elseif ($domingo && !in_array($v['hora'], horas_levantamento(true), true)) {
+      $erros['hora'] = 'Ao domingo fechamos às 13h: escolhe uma hora até às 12:30.';
     }
   }
 
-  if (mb_strlen($v['nome']) < 3) {
-    $erros['nome'] = 'Escreve o teu nome (pelo menos 3 letras).';
+  if (mb_strlen($v['nome']) < 3 || mb_strlen($v['nome']) > 80) {
+    $erros['nome'] = 'Escreve o teu nome (entre 3 e 80 letras).';
   }
 
   $telefone = normalizar_telefone($v['telefone']);
@@ -154,7 +161,9 @@ require 'includes/cabecalho.php';
   <?php endif; ?>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-    <form action="checkout.php" method="post" novalidate class="caixa space-y-8 lg:col-span-2">
+    <!-- data-validar: o js/main.js valida os campos ao sair de cada um e antes do envio,
+         com as mensagens de data-erro. A validação que conta é sempre a do PHP, acima. -->
+    <form action="checkout.php" method="post" novalidate data-validar class="caixa space-y-8 lg:col-span-2">
       <p class="text-sm">Os campos marcados com <span class="text-erro font-bold">*</span> são obrigatórios.</p>
 
       <fieldset class="space-y-4">
@@ -162,58 +171,67 @@ require 'includes/cabecalho.php';
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1">
             <label for="campo-data" class="rotulo">Data <span class="text-erro">*</span></label>
-            <input type="date" id="campo-data" name="data" value="<?= e($v['data']) ?>" min="<?= $data_minima->format('Y-m-d') ?>" max="<?= $data_maxima->format('Y-m-d') ?>" required class="campo"<?= attr_erro($erros, 'data') ?>>
+            <input type="date" id="campo-data" name="data" value="<?= e($v['data']) ?>" min="<?= $data_minima->format('Y-m-d') ?>" max="<?= $data_maxima->format('Y-m-d') ?>" required data-erro="Escolhe uma data entre <?= $data_minima->format('d/m/Y') ?> e <?= $data_maxima->format('d/m/Y') ?>." class="campo"<?= attr_erro($erros, 'data', true) ?>>
             <?= erro_campo($erros, 'data') ?>
+            <p id="ajuda-data" class="ajuda-campo">A partir de <?= $data_minima->format('d/m/Y') ?> (<?= $antecedencia ?> horas de antecedência).</p>
           </div>
           <div class="space-y-1">
             <label for="campo-hora" class="rotulo">Hora <span class="text-erro">*</span></label>
-            <select id="campo-hora" name="hora" required class="campo"<?= attr_erro($erros, 'hora') ?>>
+            <!-- Ao domingo o js/main.js esconde as horas depois das 12:30 (a loja fecha às 13h) -->
+            <select id="campo-hora" name="hora" required data-erro="Escolhe a hora de levantamento." class="campo"<?= attr_erro($erros, 'hora', true) ?>>
               <option value="">Escolhe a hora</option>
               <?php foreach (horas_levantamento(false) as $hora): ?>
                 <option value="<?= $hora ?>"<?= $hora === $v['hora'] ? ' selected' : '' ?>><?= $hora ?></option>
               <?php endforeach; ?>
             </select>
             <?= erro_campo($erros, 'hora') ?>
+            <p id="ajuda-hora" class="ajuda-campo">Segunda a sábado até às 18:30, domingo até às 12:30.</p>
           </div>
         </div>
-        <p class="text-sm text-castanho/80">Segunda a sábado das 08:00 às 18:30, domingo das 08:00 às 12:30.</p>
       </fieldset>
 
       <fieldset class="space-y-4">
         <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full">Os teus dados</legend>
         <div class="space-y-1">
           <label for="campo-nome" class="rotulo">Nome <span class="text-erro">*</span></label>
-          <input type="text" id="campo-nome" name="nome" value="<?= e($v['nome']) ?>" required minlength="3" autocomplete="name" class="campo"<?= attr_erro($erros, 'nome') ?>>
+          <input type="text" id="campo-nome" name="nome" value="<?= e($v['nome']) ?>" required minlength="3" maxlength="80" autocomplete="name" data-erro="Escreve o teu nome (entre 3 e 80 letras)." class="campo"<?= attr_erro($erros, 'nome') ?>>
           <?= erro_campo($erros, 'nome') ?>
         </div>
         <div class="space-y-1">
           <label for="campo-telefone" class="rotulo">Telefone <span class="text-erro">*</span></label>
-          <input type="tel" id="campo-telefone" name="telefone" value="<?= e($v['telefone']) ?>" required autocomplete="tel" placeholder="912 345 678" class="campo"<?= attr_erro($erros, 'telefone') ?>>
+          <!-- pattern: 9 dígitos a começar por 2 ou 9, com espaços opcionais e +351 opcional à frente -->
+          <input type="tel" id="campo-telefone" name="telefone" value="<?= e($v['telefone']) ?>" required pattern="(\+351)? ?[29]\d{2} ?\d{3} ?\d{3}" autocomplete="tel" data-erro="Indica um telefone com 9 dígitos, por exemplo 912 345 678." class="campo"<?= attr_erro($erros, 'telefone', true) ?>>
           <?= erro_campo($erros, 'telefone') ?>
+          <p id="ajuda-telefone" class="ajuda-campo">Por exemplo 912 345 678. Também serve para acompanhares a encomenda.</p>
         </div>
         <div class="space-y-1">
           <label for="campo-email" class="rotulo">Email <span class="text-sm font-normal text-castanho/70">(opcional)</span></label>
-          <input type="email" id="campo-email" name="email" value="<?= e($v['email']) ?>" autocomplete="email" placeholder="nome@dominio.pt" class="campo"<?= attr_erro($erros, 'email') ?>>
+          <input type="email" id="campo-email" name="email" value="<?= e($v['email']) ?>" autocomplete="email" data-erro="O email não parece válido. Exemplo: nome@dominio.pt" class="campo"<?= attr_erro($erros, 'email', true) ?>>
           <?= erro_campo($erros, 'email') ?>
+          <p id="ajuda-email" class="ajuda-campo">Por exemplo nome@dominio.pt</p>
         </div>
         <div class="space-y-1">
           <label for="campo-observacoes" class="rotulo">Observações <span class="text-sm font-normal text-castanho/70">(opcional)</span></label>
-          <textarea id="campo-observacoes" name="observacoes" maxlength="200" rows="3" class="campo py-3"<?= attr_erro($erros, 'observacoes') ?>><?= e($v['observacoes']) ?></textarea>
+          <textarea id="campo-observacoes" name="observacoes" maxlength="200" rows="3" data-contador class="campo py-3"<?= attr_erro($erros, 'observacoes', true) ?>><?= e($v['observacoes']) ?></textarea>
           <?= erro_campo($erros, 'observacoes') ?>
+          <p id="ajuda-observacoes" class="ajuda-campo">
+            Alergias ou outro pedido especial.
+            <span id="contador-observacoes"><?= mb_strlen($v['observacoes']) ?></span>/200 caracteres.
+          </p>
         </div>
       </fieldset>
 
       <fieldset class="space-y-3">
         <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full mb-4">Pagamento <span class="text-erro">*</span></legend>
         <label class="opcao">
-          <input type="radio" name="pagamento" value="multibanco" required class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'multibanco' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
+          <input type="radio" name="pagamento" value="multibanco" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'multibanco' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
           <span>
             <span class="block font-semibold">Multibanco</span>
             <span class="block text-sm text-castanho/80">Recebes uma referência para pagar num multibanco ou no homebanking.</span>
           </span>
         </label>
         <label class="opcao">
-          <input type="radio" name="pagamento" value="loja" required class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'loja' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
+          <input type="radio" name="pagamento" value="loja" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'loja' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
           <span>
             <span class="block font-semibold">Na loja, ao levantar</span>
             <span class="block text-sm text-castanho/80">Pagas em dinheiro ou cartão quando vieres buscar a encomenda.</span>

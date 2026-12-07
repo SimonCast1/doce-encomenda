@@ -47,7 +47,7 @@ includes/resumo-encomenda.php         resumo de uma encomenda (confirmação, ac
 bd/esquema.sql       tabelas da base de dados
 bd/dados.sql         produtos iniciais
 css/estilo.css       estilos extra, além do Tailwind
-js/main.js           menu em mobile, filtro automático dos produtos, preço do bolo e confirmações
+js/main.js           menu em mobile, validação dos formulários, botões - e +, horas de domingo, preço do bolo e confirmações
 imagens/             fotografias dos produtos, equipa e galeria
 docs/                mockups da Entrega 1 e esquemas (draw.io)
 ```

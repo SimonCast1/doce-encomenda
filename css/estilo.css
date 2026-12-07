@@ -1,8 +1,11 @@
-/* Estilos complementares ao Tailwind (a paleta, a fonte e as classes próprias estão em includes/cabecalho.php) */
+/* Estilos complementares ao Tailwind (a paleta, a fonte e as classes próprias estão em includes/estilos.php) */
 
 /* Deslocamento suave da página até aos identificadores de secção */
 html {
   scroll-behavior: smooth;
+  /* O cabeçalho fica fixo no topo: ao saltar para uma secção ou para um campo com erro,
+     fica este espaço livre para o conteúdo não ficar escondido por baixo dele */
+  scroll-padding-top: 6rem;
 }
 
 /* Desativa o scroll suave se o utilizador tiver configurado redução de movimento no sistema */
@@ -12,10 +15,14 @@ html {
   }
 }
 
-/* Realce visual de campos inválidos apenas depois de o utilizador interagir com eles */
-input:user-invalid,
-select:user-invalid,
-textarea:user-invalid {
-  border-color: #9B1C1C;
-  outline-color: #9B1C1C;
+/* Nos campos de quantidade com botões - e + as setas do próprio browser não fazem falta */
+.seletor-quantidade input::-webkit-inner-spin-button,
+.seletor-quantidade input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.seletor-quantidade input {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
