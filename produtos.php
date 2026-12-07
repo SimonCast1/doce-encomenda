@@ -102,6 +102,30 @@ require 'includes/cabecalho.php';
                   </li>
                 <?php endforeach; ?>
               </ul>
+
+              <form action="carrinho.php" method="post" class="mt-4 space-y-3">
+                <input type="hidden" name="acao" value="adicionar">
+                <div class="flex gap-3 items-end">
+                  <?php if (count($produto['tamanhos']) > 1): ?>
+                    <div class="grow space-y-1">
+                      <label for="tamanho-<?= $produto['id'] ?>" class="rotulo">Tamanho</label>
+                      <select id="tamanho-<?= $produto['id'] ?>" name="tamanho_id" class="campo">
+                        <?php foreach ($produto['tamanhos'] as $tamanho): ?>
+                          <option value="<?= $tamanho['id'] ?>"><?= e($tamanho['nome']) ?> · <?= formatar_preco($tamanho['preco']) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </div>
+                  <?php else: ?>
+                    <!-- Só há um tamanho: vai escondido, não é preciso escolher -->
+                    <input type="hidden" name="tamanho_id" value="<?= $produto['tamanhos'][0]['id'] ?>">
+                  <?php endif; ?>
+                  <div class="w-24 space-y-1">
+                    <label for="quantidade-<?= $produto['id'] ?>" class="rotulo">Quantidade</label>
+                    <input type="number" id="quantidade-<?= $produto['id'] ?>" name="quantidade" value="1" min="1" max="20" required class="campo">
+                  </div>
+                </div>
+                <button type="submit" class="botao w-full">Adicionar ao carrinho <span class="sr-only"><?= e($produto['nome']) ?></span></button>
+              </form>
             </div>
           </article>
         <?php endforeach; ?>

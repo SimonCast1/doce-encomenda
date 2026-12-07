@@ -18,7 +18,8 @@ A base de dados (`bd/doce-encomenda.sqlite`) é criada sozinha na primeira visit
 ```
 index.php            página inicial (destaques e horário)
 sobre.php            história, equipa e galeria
-produtos.php         catálogo por categoria, com pesquisa e filtro
+produtos.php         catálogo por categoria, com pesquisa, filtro e botão para adicionar ao carrinho
+carrinho.php         carrinho guardado na sessão (adicionar, alterar quantidade, remover)
 contactos.php        morada, telefone, email, horário e mapa
 includes/bd.php      ligação à base de dados SQLite (e criação na primeira visita)
 includes/funcoes.php funções usadas em várias páginas
