@@ -20,14 +20,18 @@ index.php            página inicial (destaques e horário)
 sobre.php            história, equipa e galeria
 produtos.php         catálogo por categoria, com pesquisa, filtro e botão para adicionar ao carrinho
 carrinho.php         carrinho guardado na sessão (adicionar, alterar quantidade, remover)
+checkout.php         dados do cliente, levantamento e pagamento (Multibanco ou na loja); grava a encomenda
+confirmacao.php      número da encomenda e referência Multibanco
+acompanhar.php       estado da encomenda (com número e telefone) e cancelamento pelo cliente
 contactos.php        morada, telefone, email, horário e mapa
 includes/bd.php      ligação à base de dados SQLite (e criação na primeira visita)
 includes/funcoes.php funções usadas em várias páginas
 includes/cabecalho.php e rodape.php   partes comuns a todas as páginas
+includes/resumo-encomenda.php         resumo de uma encomenda (confirmação e acompanhamento)
 bd/esquema.sql       tabelas da base de dados
 bd/dados.sql         produtos iniciais
 css/estilo.css       estilos extra, além do Tailwind
-js/main.js           menu em mobile e filtro automático dos produtos
+js/main.js           menu em mobile, filtro automático dos produtos e confirmações
 imagens/             fotografias dos produtos, equipa e galeria
 docs/                mockups da Entrega 1 e esquemas (draw.io)
 ```

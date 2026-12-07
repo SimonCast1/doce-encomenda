@@ -63,6 +63,20 @@ $itens_menu = [
         @apply w-full min-h-11 px-4 bg-creme text-castanho border border-castanho/20 rounded-xl;
       }
 
+      /* Campo com erro: borda mais grossa e vermelha (a mensagem em texto aparece por baixo) */
+      .campo[aria-invalid="true"] {
+        @apply border-2 border-erro;
+      }
+
+      .erro-campo {
+        @apply text-sm font-semibold text-erro;
+      }
+
+      /* Opção de escolha (radio) em caixa: toda a caixa é clicável e fica marcada quando escolhida */
+      .opcao {
+        @apply flex gap-3 items-start p-4 rounded-xl border border-castanho/20 bg-creme cursor-pointer has-checked:border-2 has-checked:border-framboesa;
+      }
+
       .link {
         @apply font-medium text-framboesa underline hover:no-underline;
       }

@@ -12,6 +12,16 @@ if (botaoMenu && menuPrincipal) {
   });
 }
 
+// ---------- Pedir confirmação antes de ações que não se podem desfazer ----------
+// Basta pôr data-confirmar="pergunta" no formulário (ex.: cancelar uma encomenda)
+document.querySelectorAll('form[data-confirmar]').forEach(function (formulario) {
+  formulario.addEventListener('submit', function (evento) {
+    if (!confirm(formulario.dataset.confirmar)) {
+      evento.preventDefault();
+    }
+  });
+});
+
 // ---------- Produtos: ao mudar a categoria, o filtro é aplicado logo ----------
 const campoCategoria = document.getElementById('campo-categoria');
 

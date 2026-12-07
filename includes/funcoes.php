@@ -4,6 +4,19 @@
 // A sessão guarda o carrinho e as mensagens entre páginas; tem de começar antes de qualquer HTML
 session_start();
 
+// Estados de uma encomenda: o código que fica na base de dados e o texto que se mostra
+const ESTADOS = [
+  'pendente' => 'Pendente',
+  'paga' => 'Paga',
+  'em_preparacao' => 'Em preparação',
+  'pronta' => 'Pronta a levantar',
+  'levantada' => 'Levantada',
+  'cancelada' => 'Cancelada'
+];
+
+// Entidade fictícia para as referências Multibanco (o pagamento é simulado)
+const ENTIDADE_MB = '21734';
+
 // Escapa o texto antes de o pôr no HTML, para não ser interpretado como código (proteção contra XSS)
 function e($texto) {
   return htmlspecialchars((string)$texto, ENT_QUOTES, 'UTF-8');
@@ -58,4 +71,69 @@ function total_carrinho() {
     $total += $linha['preco'] * $linha['quantidade'];
   }
   return $total;
+}
+
+// Horas de levantamento, de 30 em 30 minutos, até meia hora antes do fecho
+// (de segunda a sábado fecha às 19h, ao domingo às 13h)
+function horas_levantamento($domingo) {
+  $horas = [];
+  $hora = new DateTime('08:00');
+  $ultima = new DateTime($domingo ? '12:30' : '18:30');
+  while ($hora <= $ultima) {
+    $horas[] = $hora->format('H:i');
+    $hora->modify('+30 minutes');
+  }
+  return $horas;
+}
+
+// Fica só com os 9 dígitos do telefone (tira espaços e o +351),
+// para "912 345 678" e "+351912345678" serem o mesmo número
+function normalizar_telefone($telefone) {
+  $digitos = preg_replace('/\D/', '', $telefone);
+  if (strlen($digitos) === 12 && str_starts_with($digitos, '351')) {
+    $digitos = substr($digitos, 3);
+  }
+  return $digitos;
+}
+
+// Mostra "12/12/2026 às 10:30" a partir de "2026-12-12 10:30" (formato guardado na base de dados)
+function formatar_data_hora($data) {
+  $data = new DateTime($data);
+  return $data->format('d/m/Y') . ' às ' . $data->format('H:i');
+}
+
+// Mostra "912 345 678" a partir de "912345678"
+function formatar_telefone($telefone) {
+  return substr($telefone, 0, 3) . ' ' . substr($telefone, 3, 3) . ' ' . substr($telefone, 6);
+}
+
+// Mensagem de erro de um campo do formulário (vazio se o campo não tiver erro)
+function erro_campo($erros, $campo) {
+  if (!isset($erros[$campo])) {
+    return '';
+  }
+  return '<p id="erro-' . $campo . '" class="erro-campo">' . e($erros[$campo]) . '</p>';
+}
+
+// Atributos que ligam o campo à mensagem de erro, para os leitores de ecrã a lerem
+function attr_erro($erros, $campo) {
+  if (!isset($erros[$campo])) {
+    return '';
+  }
+  return ' aria-invalid="true" aria-describedby="erro-' . $campo . '"';
+}
+
+// Lê uma encomenda e os seus produtos; devolve null se não existir
+function buscar_encomenda($bd, $id) {
+  $consulta = $bd->prepare('SELECT * FROM encomendas WHERE id = ?');
+  $consulta->execute([$id]);
+  $encomenda = $consulta->fetch();
+  if (!$encomenda) {
+    return null;
+  }
+
+  $consulta = $bd->prepare('SELECT * FROM encomenda_itens WHERE encomenda_id = ? ORDER BY id');
+  $consulta->execute([$id]);
+  $encomenda['itens'] = $consulta->fetchAll();
+  return $encomenda;
 }

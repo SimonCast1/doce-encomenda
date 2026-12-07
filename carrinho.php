@@ -123,7 +123,10 @@ require 'includes/cabecalho.php';
 
     <div class="caixa mt-6 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
       <p class="text-xl">Total: <strong><?= formatar_preco(total_carrinho()) ?></strong></p>
-      <a href="produtos.php" class="botao-secundario">Continuar a comprar</a>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="produtos.php" class="botao-secundario">Continuar a comprar</a>
+        <a href="checkout.php" class="botao">Finalizar encomenda</a>
+      </div>
     </div>
   <?php endif; ?>
 </div>

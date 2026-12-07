@@ -9,6 +9,7 @@
           <p><span class="font-semibold">Horário:</span> Seg-Sáb 08h-19h, Dom 08h-13h</p>
           <p><span class="font-semibold">Redes sociais:</span> <a href="#" class="link-rodape">Instagram</a> | <a href="#" class="link-rodape">Facebook</a></p>
         </address>
+        <p><a href="acompanhar.php" class="link-rodape font-semibold">Acompanhar encomenda</a></p>
         <p class="text-xs text-castanho/70 pt-2 border-t border-castanho/10">
           &copy; <?= date('Y') ?> Doce Encomenda. Todos os direitos reservados.
         </p>
