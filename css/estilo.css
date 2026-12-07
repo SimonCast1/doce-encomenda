@@ -1,8 +1,4 @@
-/* Estilos complementares ao Tailwind (por CDN) */
-/* Tipografia base do sistema para leitura limpa e sem dependências externas */
-body {
-  font-family: "Segoe UI", system-ui, Arial, sans-serif;
-}
+/* Estilos complementares ao Tailwind (a paleta, a fonte e as classes próprias estão em includes/cabecalho.php) */
 
 /* Deslocamento suave da página até aos identificadores de secção */
 html {

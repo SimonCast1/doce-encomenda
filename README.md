@@ -6,27 +6,34 @@ Os dados da loja (morada, telefone, nomes da equipa) são fictícios.
 
 ## Como ver o site
 
-Abrir `index.html` no browser (duplo clique). Não precisa de servidor. É preciso ligação à internet para o Tailwind CSS (CDN) e o mapa.
+O site é em PHP e precisa de um servidor com PHP 8 e a extensão `pdo_sqlite` (já vem ativa no XAMPP). Duas formas:
+
+- **XAMPP:** copiar a pasta do projeto para `C:\xampp\htdocs\`, ligar o Apache no painel do XAMPP e abrir `http://localhost/doce-encomenda/`.
+- **Servidor do PHP:** na pasta do projeto, correr `C:\xampp\php\php.exe -S localhost:8000` e abrir `http://localhost:8000`.
+
+A base de dados (`bd/doce-encomenda.sqlite`) é criada sozinha na primeira visita, a partir de `bd/esquema.sql` e `bd/dados.sql`. Para voltar aos dados iniciais basta apagar esse ficheiro. É preciso ligação à internet para o Tailwind CSS (CDN) e o mapa.
 
 ## Estrutura
 
 ```
-index.html         página inicial (destaques e horário)
-sobre.html         história, equipa e galeria
-produtos.html      catálogo com pesquisa e filtro por categoria
-encomendas.html    formulário de encomenda (validação em JavaScript e resumo)
-contactos.html     morada, telefone, email, horário e mapa
-css/estilo.css     estilos extra, além do Tailwind
-js/dados.js        catálogo de produtos
-js/paginas.js      destaques, filtro de produtos e formulário
-js/menu.js         abrir e fechar o menu em mobile
-imagens/           fotografias dos produtos, equipa e galeria
-docs/              mockups da Entrega 1 e esquemas (draw.io)
+index.php            página inicial (destaques e horário)
+sobre.php            história, equipa e galeria
+produtos.php         catálogo por categoria, com pesquisa e filtro
+contactos.php        morada, telefone, email, horário e mapa
+includes/bd.php      ligação à base de dados SQLite (e criação na primeira visita)
+includes/funcoes.php funções usadas em várias páginas
+includes/cabecalho.php e rodape.php   partes comuns a todas as páginas
+bd/esquema.sql       tabelas da base de dados
+bd/dados.sql         produtos iniciais
+css/estilo.css       estilos extra, além do Tailwind
+js/main.js           menu em mobile e filtro automático dos produtos
+imagens/             fotografias dos produtos, equipa e galeria
+docs/                mockups da Entrega 1 e esquemas (draw.io)
 ```
 
 ## Tecnologias
 
-HTML5, Tailwind CSS (via CDN), JavaScript. Site responsivo (mobile e desktop).
+HTML5, PHP 8 com SQLite (PDO), Tailwind CSS 4 via CDN (`@tailwindcss/browser@4`), JavaScript. Site responsivo (mobile e desktop).
 
 ## Imagens
 

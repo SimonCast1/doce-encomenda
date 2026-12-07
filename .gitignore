@@ -1,0 +1,2 @@
+# Base de dados: é criada automaticamente a partir de bd/esquema.sql e bd/dados.sql
+bd/*.sqlite
