@@ -106,6 +106,7 @@ require 'includes/cabecalho.php';
           </div>
 
           <form action="carrinho.php" method="post" class="flex flex-wrap items-end gap-2">
+            <?= campo_csrf() ?>
             <input type="hidden" name="chave" value="<?= e($chave) ?>">
             <div class="space-y-1">
               <label for="quantidade-<?= e($chave) ?>" class="rotulo">Quantidade</label>

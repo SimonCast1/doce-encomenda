@@ -116,13 +116,15 @@ require 'includes/cabecalho.php';
   <!-- O preço de cada opção vai no atributo data-preco, para o JavaScript somar enquanto se escolhe.
        O preço que conta é sempre o calculado no PHP quando o formulário é enviado. -->
   <form action="bolo-personalizado.php" method="post" id="formulario-bolo" novalidate data-validar class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    <?= campo_csrf() ?>
     <div class="caixa space-y-8 lg:col-span-2">
       <fieldset class="space-y-3">
         <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full mb-4">Tamanho</legend>
+        <!-- Nos radios não se pode usar aria-invalid; a mensagem de erro fica ligada só com aria-describedby -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <?php foreach (BOLO_TAMANHOS as $codigo => $tamanho): ?>
             <label class="opcao">
-              <input type="radio" name="tamanho" value="<?= $codigo ?>" data-preco="<?= $tamanho['preco'] ?>" required class="mt-1 w-5 h-5 accent-framboesa"<?= $escolha['tamanho'] === $codigo ? ' checked' : '' ?><?= attr_erro($erros, 'tamanho') ?>>
+              <input type="radio" name="tamanho" value="<?= $codigo ?>" data-preco="<?= $tamanho['preco'] ?>" required class="mt-1 w-5 h-5 accent-framboesa"<?= $escolha['tamanho'] === $codigo ? ' checked' : '' ?> aria-describedby="erro-tamanho">
               <span>
                 <span class="block font-semibold"><?= $tamanho['nome'] ?> · <?= formatar_preco($tamanho['preco']) ?></span>
                 <span class="block text-sm text-castanho/80"><?= $tamanho['pessoas'] ?></span>
@@ -139,7 +141,7 @@ require 'includes/cabecalho.php';
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <?php foreach ($grupo['opcoes'] as $codigo => $opcao): ?>
               <label class="opcao">
-                <input type="radio" name="<?= $campo ?>" value="<?= $codigo ?>" data-preco="<?= $opcao['preco'] ?>" required class="mt-1 w-5 h-5 accent-framboesa"<?= $escolha[$campo] === $codigo ? ' checked' : '' ?><?= attr_erro($erros, $campo) ?>>
+                <input type="radio" name="<?= $campo ?>" value="<?= $codigo ?>" data-preco="<?= $opcao['preco'] ?>" required class="mt-1 w-5 h-5 accent-framboesa"<?= $escolha[$campo] === $codigo ? ' checked' : '' ?> aria-describedby="erro-<?= $campo ?>">
                 <span>
                   <span class="block font-semibold"><?= $opcao['nome'] ?></span>
                   <span class="block text-sm text-castanho/80"><?= texto_extra($opcao['preco']) ?></span>

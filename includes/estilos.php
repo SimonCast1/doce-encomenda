@@ -10,6 +10,9 @@
     --color-bege: #F3E4D3;
     --color-castanho: #3E2723;
     --color-framboesa: #B5485D;
+    /* Tom mais escuro para o hover dos botões e para texto em framboesa sobre o bege:
+       com o framboesa normal o contraste ficava abaixo de 4.5:1 */
+    --color-framboesa-escura: #963649;
     --color-erro: #9B1C1C;
     --font-sans: "Segoe UI", system-ui, Arial, sans-serif;
   }
@@ -24,7 +27,7 @@
   }
 
   .botao {
-    @apply inline-flex items-center justify-center min-h-11 px-6 py-2 bg-framboesa text-creme font-semibold rounded-xl hover:bg-framboesa/90 active:scale-95 transition motion-reduce:transition-none;
+    @apply inline-flex items-center justify-center min-h-11 px-6 py-2 bg-framboesa text-creme font-semibold rounded-xl hover:bg-framboesa-escura active:scale-95 transition motion-reduce:transition-none;
   }
 
   .botao-secundario {
@@ -43,8 +46,9 @@
     @apply block text-sm font-semibold text-castanho;
   }
 
+  /* Borda a 60% para ter contraste de pelo menos 3:1 com o fundo (regra para bordas de campos) */
   .campo {
-    @apply w-full min-h-11 px-4 bg-creme text-castanho border border-castanho/20 rounded-xl;
+    @apply w-full min-h-11 px-4 bg-creme text-castanho border border-castanho/60 rounded-xl;
   }
 
   /* Campo com erro: borda vermelha mais grossa (a mensagem em texto aparece por baixo).
@@ -81,7 +85,7 @@
   }
 
   .link {
-    @apply font-medium text-framboesa underline hover:no-underline;
+    @apply font-medium text-framboesa-escura underline hover:no-underline;
   }
 
   .link-menu {
@@ -93,7 +97,7 @@
   }
 
   .link-rodape {
-    @apply inline-flex items-center min-h-11 underline hover:text-framboesa;
+    @apply inline-flex items-center min-h-11 underline hover:text-framboesa-escura;
   }
 
   .aviso-sucesso {

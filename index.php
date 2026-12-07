@@ -21,7 +21,7 @@ require 'includes/cabecalho.php';
 
 <section class="contentor py-8 md:py-16">
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-bege/40 rounded-3xl p-6 md:p-12 border border-castanho/10">
-    <img src="imagens/hero.jpg" alt="Montra com bolos e doçaria tradicional da Doce Encomenda" width="600" height="400" fetchpriority="high" class="w-full h-64 md:h-80 object-cover rounded-2xl shadow-sm">
+    <img src="imagens/hero.webp" alt="Montra com bolos e doçaria tradicional da Doce Encomenda" width="600" height="400" fetchpriority="high" class="w-full h-64 md:h-80 object-cover rounded-2xl shadow-sm">
     <div class="space-y-4">
       <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Bolos por encomenda</h1>
       <p class="text-base md:text-lg text-castanho/80">
@@ -43,7 +43,7 @@ require 'includes/cabecalho.php';
       <article class="cartao">
         <img src="<?= e(caminho_imagem($produto['imagem'])) ?>" alt="<?= e($produto['nome']) ?>" width="400" height="300" loading="lazy" class="w-full h-48 object-cover rounded-xl mb-4 bg-creme">
         <h3 class="text-xl font-bold"><?= e($produto['nome']) ?></h3>
-        <p class="text-sm font-semibold text-framboesa mt-1 mb-4"><?= e(texto_preco($produto)) ?></p>
+        <p class="text-sm font-semibold text-framboesa-escura mt-1 mb-4"><?= e(texto_preco($produto)) ?></p>
         <div class="mt-auto pt-2">
           <a href="produtos.php#produto-<?= $produto['id'] ?>" class="botao-secundario w-full">Ver <span class="sr-only"><?= e($produto['nome']) ?></span></a>
         </div>

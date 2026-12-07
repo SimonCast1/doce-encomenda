@@ -164,6 +164,7 @@ require 'includes/cabecalho.php';
     <!-- data-validar: o js/main.js valida os campos ao sair de cada um e antes do envio,
          com as mensagens de data-erro. A validação que conta é sempre a do PHP, acima. -->
     <form action="checkout.php" method="post" novalidate data-validar class="caixa space-y-8 lg:col-span-2">
+      <?= campo_csrf() ?>
       <p class="text-sm">Os campos marcados com <span class="text-erro font-bold">*</span> são obrigatórios.</p>
 
       <fieldset class="space-y-4">
@@ -223,15 +224,16 @@ require 'includes/cabecalho.php';
 
       <fieldset class="space-y-3">
         <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full mb-4">Pagamento <span class="text-erro">*</span></legend>
+        <!-- Nos radios não se pode usar aria-invalid; a mensagem de erro fica ligada só com aria-describedby -->
         <label class="opcao">
-          <input type="radio" name="pagamento" value="multibanco" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'multibanco' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
+          <input type="radio" name="pagamento" value="multibanco" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'multibanco' ? ' checked' : '' ?> aria-describedby="erro-pagamento">
           <span>
             <span class="block font-semibold">Multibanco</span>
             <span class="block text-sm text-castanho/80">Recebes uma referência para pagar num multibanco ou no homebanking.</span>
           </span>
         </label>
         <label class="opcao">
-          <input type="radio" name="pagamento" value="loja" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'loja' ? ' checked' : '' ?><?= attr_erro($erros, 'pagamento') ?>>
+          <input type="radio" name="pagamento" value="loja" required data-erro="Escolhe como queres pagar." class="mt-1 w-5 h-5 accent-framboesa"<?= $v['pagamento'] === 'loja' ? ' checked' : '' ?> aria-describedby="erro-pagamento">
           <span>
             <span class="block font-semibold">Na loja, ao levantar</span>
             <span class="block text-sm text-castanho/80">Pagas em dinheiro ou cartão quando vieres buscar a encomenda.</span>

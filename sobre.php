@@ -27,19 +27,19 @@ require 'includes/cabecalho.php';
     <h2 class="text-2xl font-bold">Quem está por trás da pastelaria</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <article class="flex flex-col sm:flex-row items-center gap-4 bg-bege p-5 rounded-2xl border border-castanho/10">
-        <img src="imagens/equipa-1.jpg" alt="Retrato da pasteleira principal" width="160" height="160" loading="lazy" class="w-32 h-32 object-cover rounded-xl bg-creme">
+        <img src="imagens/equipa-1.webp" alt="Retrato da pasteleira principal" width="160" height="160" loading="lazy" class="w-32 h-32 object-cover rounded-xl bg-creme">
         <div>
           <h3 class="text-lg font-bold">Maria Inês Ramos</h3>
-          <p class="text-sm font-semibold text-framboesa mb-1">Mestre Pasteleira</p>
+          <p class="text-sm font-semibold text-framboesa-escura mb-1">Mestre Pasteleira</p>
           <p class="text-sm text-castanho/80">Responsável pela confeção dos bolos de celebração e pela pesquisa das antigas receitas conventuais de ovos.</p>
         </div>
       </article>
 
       <article class="flex flex-col sm:flex-row items-center gap-4 bg-bege p-5 rounded-2xl border border-castanho/10">
-        <img src="imagens/equipa-2.jpg" alt="Retrato do responsável de balcão e atendimento" width="160" height="160" loading="lazy" class="w-32 h-32 object-cover rounded-xl bg-creme">
+        <img src="imagens/equipa-2.webp" alt="Retrato do responsável de balcão e atendimento" width="160" height="160" loading="lazy" class="w-32 h-32 object-cover rounded-xl bg-creme">
         <div>
           <h3 class="text-lg font-bold">António Duarte</h3>
-          <p class="text-sm font-semibold text-framboesa mb-1">Responsável de Balcão e Encomendas</p>
+          <p class="text-sm font-semibold text-framboesa-escura mb-1">Responsável de Balcão e Encomendas</p>
           <p class="text-sm text-castanho/80">Garante que cada cliente recebe aconselhamento personalizado e que todas as encomendas saem a tempo.</p>
         </div>
       </article>
@@ -51,7 +51,7 @@ require 'includes/cabecalho.php';
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
       <?php for ($i = 1; $i <= 6; $i++): ?>
         <figure class="bg-bege rounded-2xl overflow-hidden border border-castanho/10 shadow-sm">
-          <img src="imagens/galeria-<?= $i ?>.jpg" alt="Fotografia <?= $i ?> do espaço e produtos da Doce Encomenda" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover">
+          <img src="imagens/galeria-<?= $i ?>.webp" alt="Fotografia <?= $i ?> do espaço e produtos da Doce Encomenda" width="400" height="400" loading="lazy" class="w-full aspect-square object-cover">
         </figure>
       <?php endfor; ?>
     </div>

@@ -32,18 +32,15 @@ document.querySelectorAll('form[data-confirmar]').forEach(function (formulario) 
 function validarCampo(campo) {
   const valido = campo.validity.valid;
 
-  // Nos radios a regra é do grupo (um deles tem de estar escolhido), por isso marcam-se todos
-  let campos = [campo];
-  if (campo.type === 'radio') {
-    campos = campo.form.querySelectorAll('input[name="' + campo.name + '"]');
-  }
-  campos.forEach(function (c) {
+  // aria-invalid marca o campo com erro (borda vermelha e aviso para leitores de ecrã).
+  // Nos radios não é permitido: aí basta a mensagem, que já está ligada por aria-describedby.
+  if (campo.type !== 'radio') {
     if (valido) {
-      c.removeAttribute('aria-invalid');
+      campo.removeAttribute('aria-invalid');
     } else {
-      c.setAttribute('aria-invalid', 'true');
+      campo.setAttribute('aria-invalid', 'true');
     }
-  });
+  }
 
   const erro = document.getElementById('erro-' + campo.name);
   if (erro) {

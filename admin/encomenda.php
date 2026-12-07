@@ -64,12 +64,14 @@ require '../includes/admin-cabecalho.php';
 
       <div class="flex flex-wrap gap-3">
         <form action="encomenda.php?id=<?= $encomenda['id'] ?>" method="post">
+          <?= campo_csrf() ?>
           <input type="hidden" name="acao" value="avancar">
           <input type="hidden" name="estado_atual" value="<?= $encomenda['estado'] ?>">
           <button type="submit" class="botao"><?= $textos_botao[$proximo] ?></button>
         </form>
 
         <form action="encomenda.php?id=<?= $encomenda['id'] ?>" method="post" data-confirmar="Cancelar a encomenda n.º <?= $encomenda['id'] ?>? Esta ação não se pode desfazer.">
+          <?= campo_csrf() ?>
           <input type="hidden" name="acao" value="cancelar">
           <input type="hidden" name="estado_atual" value="<?= $encomenda['estado'] ?>">
           <button type="submit" class="botao-secundario">Cancelar encomenda</button>

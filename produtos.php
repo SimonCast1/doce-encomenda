@@ -104,6 +104,7 @@ require 'includes/cabecalho.php';
               </ul>
 
               <form action="carrinho.php" method="post" class="mt-4 space-y-3">
+                <?= campo_csrf() ?>
                 <input type="hidden" name="acao" value="adicionar">
                 <div class="flex flex-wrap gap-3 items-end">
                   <?php if (count($produto['tamanhos']) > 1): ?>

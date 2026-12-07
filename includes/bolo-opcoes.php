@@ -40,7 +40,7 @@ const BOLO_DECORACOES = [
 ];
 
 // Imagem usada no carrinho e na página do bolo personalizado
-const BOLO_IMAGEM = 'imagens/galeria-5.jpg';
+const BOLO_IMAGEM = 'imagens/galeria-5.webp';
 
 // Preço do bolo a partir das escolhas (as opções que não existam contam 0)
 function preco_bolo($escolha, $decoracoes) {

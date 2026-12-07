@@ -16,7 +16,10 @@ $itens_menu = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titulo_pagina) ?> | Doce Encomenda</title>
     <meta name="description" content="<?= e($descricao_pagina) ?>">
-    <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
+    <!-- Favicon em SVG para os browsers que o aceitam, PNG para os outros e ícone para o ecrã inicial do iPhone -->
+    <link rel="icon" type="image/svg+xml" href="imagens/icones/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="imagens/icones/favicon-32.png">
+    <link rel="apple-touch-icon" href="imagens/icones/apple-touch-icon.png">
 
     <?php require __DIR__ . '/estilos.php'; ?>
     <!-- Regras complementares que não dependem do Tailwind -->

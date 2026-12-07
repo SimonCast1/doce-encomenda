@@ -68,6 +68,7 @@ require 'includes/cabecalho.php';
   <h1 class="text-3xl md:text-4xl font-extrabold mb-8">Acompanhar encomenda</h1>
 
   <form action="acompanhar.php" method="post" novalidate data-validar class="caixa space-y-4 mb-8">
+    <?= campo_csrf() ?>
     <input type="hidden" name="acao" value="procurar">
     <?php if (isset($erros['procura'])): ?>
       <p class="aviso-erro" role="alert"><?= e($erros['procura']) ?></p>
@@ -95,6 +96,7 @@ require 'includes/cabecalho.php';
 
       <?php if (in_array($encomenda['estado'], ['pendente', 'paga'], true)): ?>
         <form action="acompanhar.php" method="post" class="mt-6 pt-6 border-t border-castanho/15" data-confirmar="Tens a certeza de que queres cancelar a encomenda n.º <?= $encomenda['id'] ?>?">
+          <?= campo_csrf() ?>
           <input type="hidden" name="acao" value="cancelar">
           <p class="text-sm text-castanho/80 mb-3">
             Podes cancelar enquanto a encomenda não entrar em preparação.

@@ -59,6 +59,7 @@ require '../includes/admin-cabecalho.php';
               <div class="flex flex-wrap gap-2">
                 <a href="produto.php?id=<?= $produto['id'] ?>" class="botao-secundario">Editar <span class="sr-only"><?= e($produto['nome']) ?></span></a>
                 <form action="produtos.php" method="post">
+                  <?= campo_csrf() ?>
                   <input type="hidden" name="acao" value="ativar_desativar">
                   <input type="hidden" name="id" value="<?= $produto['id'] ?>">
                   <button type="submit" class="botao-secundario"><?= $produto['ativo'] ? 'Esconder' : 'Mostrar' ?> <span class="sr-only"><?= e($produto['nome']) ?></span></button>

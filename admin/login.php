@@ -38,6 +38,7 @@ require '../includes/admin-cabecalho.php';
   <h1 class="text-3xl font-extrabold mb-6">Entrar na administração</h1>
 
   <form action="login.php" method="post" class="caixa space-y-4">
+    <?= campo_csrf() ?>
     <?php if ($erro !== ''): ?>
       <p class="aviso-erro" role="alert"><?= $erro ?></p>
     <?php endif; ?>

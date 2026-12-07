@@ -164,6 +164,7 @@ require '../includes/admin-cabecalho.php';
 
   <!-- enctype="multipart/form-data" é obrigatório para o formulário conseguir enviar ficheiros -->
   <form action="produto.php<?= $id > 0 ? '?id=' . $id : '' ?>" method="post" enctype="multipart/form-data" novalidate class="caixa space-y-8">
+    <?= campo_csrf() ?>
     <fieldset class="space-y-4">
       <legend class="text-xl font-bold pb-2 border-b border-castanho/15 w-full">Dados do produto</legend>
       <div class="space-y-1">

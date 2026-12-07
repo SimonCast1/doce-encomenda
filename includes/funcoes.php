@@ -4,6 +4,20 @@
 // A sessão guarda o carrinho e as mensagens entre páginas; tem de começar antes de qualquer HTML
 session_start();
 
+// Proteção CSRF: cada sessão recebe um código secreto ao acaso, que vai escondido em todos os
+// formulários (função campo_csrf). Outro site consegue pôr o browser a enviar um formulário para cá,
+// mas não sabe este código; por isso um POST sem o código certo é recusado antes de fazer seja o que for.
+if (!isset($_SESSION['token_csrf'])) {
+  $_SESSION['token_csrf'] = bin2hex(random_bytes(32));
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  // hash_equals compara os dois textos sempre no mesmo tempo, para não dar pistas sobre o código
+  if (!hash_equals($_SESSION['token_csrf'], (string)($_POST['token_csrf'] ?? ''))) {
+    http_response_code(403);
+    exit('O formulário expirou. Volta à página anterior, atualiza-a e tenta outra vez.');
+  }
+}
+
 // Estados de uma encomenda: o código que fica na base de dados e o texto que se mostra
 const ESTADOS = [
   'pendente' => 'Pendente',
@@ -47,6 +61,11 @@ function caminho_imagem($caminho) {
     return $caminho;
   }
   return 'imagens/placeholder.svg';
+}
+
+// Campo escondido com o código CSRF da sessão; vai dentro de cada formulário com method="post"
+function campo_csrf() {
+  return '<input type="hidden" name="token_csrf" value="' . $_SESSION['token_csrf'] . '">';
 }
 
 // Guarda uma mensagem para mostrar na página seguinte (depois de um redirecionamento).

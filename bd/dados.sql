@@ -1,15 +1,15 @@
 -- Dados iniciais do catálogo
 
 INSERT INTO produtos (id, nome, categoria, descricao, imagem, destaque) VALUES
-  (1, 'Bolo de Chocolate', 'Bolos', 'Bolo húmido de chocolate, com cobertura de ganache.', 'imagens/bolo-chocolate.jpg', 1),
-  (2, 'Pão de Ló', 'Bolos', 'Pão de ló tradicional, fofo e ligeiramente húmido no centro.', 'imagens/pao-de-lo.jpg', 0),
-  (3, 'Bolo de Bolacha', 'Bolos', 'Camadas de bolacha Maria com creme de café e manteiga.', 'imagens/bolo-bolacha.jpg', 0),
-  (4, 'Doce Conventual', 'Doces tradicionais', 'Doce de ovos e amêndoa, de inspiração conventual.', 'imagens/doce-conventual.jpg', 1),
-  (5, 'Toucinho do Céu', 'Doces tradicionais', 'Bolo de amêndoa e ovos, denso e muito doce.', 'imagens/toucinho-do-ceu.jpg', 0),
-  (6, 'Ovos Moles', 'Doces tradicionais', 'Creme de gemas dentro de uma fina massa de hóstia.', 'imagens/ovos-moles.jpg', 0),
-  (7, 'Pastel de Nata', 'Pastelaria', 'Massa folhada estaladiça com creme de ovos.', 'imagens/pastel-de-nata.jpg', 1),
-  (8, 'Queijada', 'Pastelaria', 'Pequena queijada de queijo fresco e canela.', 'imagens/queijada.jpg', 0),
-  (9, 'Travesseiro', 'Pastelaria', 'Massa folhada recheada com creme de amêndoa.', 'imagens/travesseiro.jpg', 0);
+  (1, 'Bolo de Chocolate', 'Bolos', 'Bolo húmido de chocolate, com cobertura de ganache.', 'imagens/bolo-chocolate.webp', 1),
+  (2, 'Pão de Ló', 'Bolos', 'Pão de ló tradicional, fofo e ligeiramente húmido no centro.', 'imagens/pao-de-lo.webp', 0),
+  (3, 'Bolo de Bolacha', 'Bolos', 'Camadas de bolacha Maria com creme de café e manteiga.', 'imagens/bolo-bolacha.webp', 0),
+  (4, 'Doce Conventual', 'Doces tradicionais', 'Doce de ovos e amêndoa, de inspiração conventual.', 'imagens/doce-conventual.webp', 1),
+  (5, 'Toucinho do Céu', 'Doces tradicionais', 'Bolo de amêndoa e ovos, denso e muito doce.', 'imagens/toucinho-do-ceu.webp', 0),
+  (6, 'Ovos Moles', 'Doces tradicionais', 'Creme de gemas dentro de uma fina massa de hóstia.', 'imagens/ovos-moles.webp', 0),
+  (7, 'Pastel de Nata', 'Pastelaria', 'Massa folhada estaladiça com creme de ovos.', 'imagens/pastel-de-nata.webp', 1),
+  (8, 'Queijada', 'Pastelaria', 'Pequena queijada de queijo fresco e canela.', 'imagens/queijada.webp', 0),
+  (9, 'Travesseiro', 'Pastelaria', 'Massa folhada recheada com creme de amêndoa.', 'imagens/travesseiro.webp', 0);
 
 INSERT INTO tamanhos (produto_id, nome, preco) VALUES
   (1, '1 kg', 18),

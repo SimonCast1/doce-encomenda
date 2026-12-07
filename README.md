@@ -1,6 +1,8 @@
 # Doce Encomenda
 
-Site de uma pastelaria de bairro em Lisboa (bolos por encomenda e doçaria tradicional). Trabalho da unidade curricular Aplicações Web (ISCAC), por Simão Castelhano e Hugo Rua.
+Site de uma pastelaria de bairro em Lisboa (bolos por encomenda e doçaria tradicional), com catálogo, carrinho, bolo personalizado, encomenda com pagamento por Multibanco ou na loja, acompanhamento da encomenda e área de administração. Trabalho da unidade curricular Aplicações Web (ISCAC), 2026/2027.
+
+**Grupo:** 2023159330 — Simão Castelhano · 2024135844 — Hugo Rua
 
 Os dados da loja (morada, telefone, nomes da equipa) são fictícios.
 
@@ -19,6 +21,15 @@ Em `admin/` (por exemplo `http://localhost:8000/admin/`). Utilizador de teste: *
 
 - Encomendas: lista com filtro por estado e mudança de estado (pendente → paga → em preparação → pronta → levantada, ou cancelada; no pagamento na loja não há o passo "paga").
 - Produtos: criar, editar (tamanhos, preços, imagem) e esconder/mostrar no site.
+
+## Segurança
+
+- Consultas à base de dados sempre com prepared statements (`?`), contra SQL injection.
+- Tudo o que é escrito pelo utilizador passa pela função `e()` (`htmlspecialchars`) antes de ir para o HTML, contra XSS.
+- Password do administrador guardada com `password_hash` e verificada com `password_verify`; a sessão muda de id no login.
+- Código CSRF em todos os formulários `post` (`campo_csrf()` em `includes/funcoes.php`).
+- Os preços e as opções vêm sempre da base de dados ou das listas do PHP, nunca do formulário.
+- Imagens enviadas no admin: só JPG, PNG ou WebP até 2 MB, confirmadas com `getimagesize()` e gravadas com um nome novo.
 
 ## Estrutura
 
@@ -48,7 +59,7 @@ bd/esquema.sql       tabelas da base de dados
 bd/dados.sql         produtos iniciais
 css/estilo.css       estilos extra, além do Tailwind
 js/main.js           menu em mobile, validação dos formulários, botões - e +, horas de domingo, preço do bolo e confirmações
-imagens/             fotografias dos produtos, equipa e galeria
+imagens/             fotografias (WebP); em imagens/icones/ o favicon e o ícone do iPhone
 docs/                mockups da Entrega 1 e esquemas (draw.io)
 ```
 
@@ -58,4 +69,4 @@ HTML5, PHP 8 com SQLite (PDO), Tailwind CSS 4 via CDN (`@tailwindcss/browser@4`)
 
 ## Imagens
 
-As fotografias foram geradas com IA (Google AI Studio) e comprimidas para JPG.
+As fotografias foram geradas com IA (Google AI Studio) e convertidas para WebP, com no máximo o dobro do tamanho em que aparecem no ecrã (600 px nos produtos e na galeria, 300 px na equipa, 1000 px na imagem principal).

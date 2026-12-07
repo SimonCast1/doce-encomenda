@@ -16,7 +16,9 @@ $itens_menu = [
     <meta name="description" content="Área de administração da Doce Encomenda: encomendas e produtos.">
     <!-- A área de administração não deve aparecer nos motores de pesquisa -->
     <meta name="robots" content="noindex">
-    <link rel="icon" type="image/svg+xml" href="../imagens/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="../imagens/icones/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../imagens/icones/favicon-32.png">
+    <link rel="apple-touch-icon" href="../imagens/icones/apple-touch-icon.png">
 
     <?php require __DIR__ . '/estilos.php'; ?>
     <link rel="stylesheet" href="../css/estilo.css">
