@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($levantamento > $data_maxima) {
       $erros['data'] = 'Só aceitamos encomendas até 3 meses de antecedência.';
     } elseif ($domingo && !in_array($v['hora'], horas_levantamento(true), true)) {
-      $erros['hora'] = 'Ao domingo fechamos às 13h: escolhe uma hora até às 12:30.';
+      $erros['hora'] = 'Ao domingo fechamos às 13h: escolhe uma hora até às 13:00.';
     }
   }
 
@@ -178,7 +178,7 @@ require 'includes/cabecalho.php';
           </div>
           <div class="space-y-1">
             <label for="campo-hora" class="rotulo">Hora <span class="text-erro">*</span></label>
-            <!-- Ao domingo o js/main.js esconde as horas depois das 12:30 (a loja fecha às 13h) -->
+            <!-- Ao domingo o js/main.js esconde as horas depois das 13:00 (a loja fecha às 13h) -->
             <select id="campo-hora" name="hora" required data-erro="Escolhe a hora de levantamento." class="campo"<?= attr_erro($erros, 'hora', true) ?>>
               <option value="">Escolhe a hora</option>
               <?php foreach (horas_levantamento(false) as $hora): ?>
@@ -186,7 +186,7 @@ require 'includes/cabecalho.php';
               <?php endforeach; ?>
             </select>
             <?= erro_campo($erros, 'hora') ?>
-            <p id="ajuda-hora" class="ajuda-campo">Segunda a sábado até às 18:30, domingo até às 12:30.</p>
+            <p id="ajuda-hora" class="ajuda-campo">Segunda a sábado até às 19:00, domingo até às 13:00.</p>
           </div>
         </div>
       </fieldset>

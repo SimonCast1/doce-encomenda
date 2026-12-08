@@ -114,13 +114,13 @@ document.querySelectorAll('[data-passo]').forEach(function (botao) {
 const campoData = document.getElementById('campo-data');
 const campoHora = document.getElementById('campo-hora');
 
-// Ao domingo esconde as horas depois das 12:30; nos outros dias mostra-as todas
+// Ao domingo esconde as horas depois das 13:00; nos outros dias mostra-as todas
 function atualizarHoras() {
   // getDay() dá 0 ao domingo; o "T12:00" evita que o fuso horário passe a data para o dia anterior
   const domingo = campoData.value !== '' && new Date(campoData.value + 'T12:00').getDay() === 0;
   campoHora.querySelectorAll('option').forEach(function (opcao) {
-    // As horas estão no formato HH:MM, por isso comparar o texto chega ("13:00" > "12:30")
-    const fechado = domingo && opcao.value > '12:30';
+    // As horas estão no formato HH:MM, por isso comparar o texto chega ("13:30" > "13:00")
+    const fechado = domingo && opcao.value > '13:00';
     opcao.hidden = fechado;
     opcao.disabled = fechado;
   });

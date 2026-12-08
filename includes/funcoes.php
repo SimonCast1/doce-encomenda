@@ -103,12 +103,12 @@ function horas_antecedencia() {
   return 48;
 }
 
-// Horas de levantamento, de 30 em 30 minutos, até meia hora antes do fecho
+// Horas de levantamento, de 30 em 30 minutos, até à hora de fecho
 // (de segunda a sábado fecha às 19h, ao domingo às 13h)
 function horas_levantamento($domingo) {
   $horas = [];
   $hora = new DateTime('08:00');
-  $ultima = new DateTime($domingo ? '12:30' : '18:30');
+  $ultima = new DateTime($domingo ? '13:00' : '19:00');
   while ($hora <= $ultima) {
     $horas[] = $hora->format('H:i');
     $hora->modify('+30 minutes');
