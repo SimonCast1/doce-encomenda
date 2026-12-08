@@ -14,14 +14,23 @@ INSERT INTO produtos (id, nome, categoria, descricao, imagem, destaque) VALUES
 INSERT INTO tamanhos (produto_id, nome, preco) VALUES
   (1, '1 kg', 18),
   (1, '2 kg', 34),
+  (2, '500 g', 10),
   (2, '800 g', 15),
+  (2, '1,2 kg', 21),
   (3, '1 kg', 16),
+  (3, '2 kg', 30),
   (4, 'Unidade', 2.5),
+  (4, 'Caixa de 6', 14),
   (5, 'Fatia (120 g)', 3),
+  (5, 'Inteiro (1 kg)', 22),
   (6, 'Caixa de 6', 4.5),
+  (6, 'Caixa de 12', 8.5),
   (7, 'Unidade (60 g)', 1.2),
+  (7, 'Caixa de 6', 6.5),
   (8, 'Unidade (80 g)', 1.5),
-  (9, 'Unidade (90 g)', 1.8);
+  (8, 'Caixa de 6', 8),
+  (9, 'Unidade (90 g)', 1.8),
+  (9, 'Caixa de 4', 6.8);
 
 -- Administrador de teste: utilizador "admin", password "doce2026" (aqui só fica o hash)
 INSERT INTO administradores (utilizador, password_hash) VALUES
